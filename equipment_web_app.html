@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام إدارة تأجير السيارات</title>
+<style>
+    body { font-family: sans-serif; background:#f4f4f4; padding:20px; }
+    h1 { text-align:center; }
+    .section { background:#fff; padding:20px; margin-bottom:20px; border-radius:10px; box-shadow:0 0 10px #ccc; }
+    label { font-weight:bold; }
+    input, select, textarea { width:100%; padding:10px; margin:5px 0 15px; border:1px solid #aaa; border-radius:8px; }
+    button { padding:10px 20px; background:#0077ff; color:#fff; border:none; border-radius:8px; cursor:pointer; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; }
+    th, td { padding:10px; border:1px solid #888; text-align:center; }
+</style>
+</head>
+<body>
+<h1>نظام إدارة تأجير السيارات</h1>
+
+<div class="section">
+    <h2>تسجيل بيانات السيارة</h2>
+    <label>رقم السيارة</label>
+    <input id="carNumber">
+
+    <label>النوع</label>
+    <input id="carType">
+
+    <label>الموديل</label>
+    <input id="carModel">
+
+    <label>رقم اللوحة</label>
+    <input id="plateNumber">
+
+    <label>تاريخ التأمين</label>
+    <input type="date" id="insuranceDate">
+
+    <label>تاريخ الفحص الدوري</label>
+    <input type="date" id="inspectionDate">
+
+    <label>حالة السيارة</label>
+    <select id="carStatus">
+        <option value="متاحة">متاحة</option>
+        <option value="مؤجرة">مؤجرة</option>
+        <option value="صيانة">صيانة</option>
+    </select>
+
+    <button onclick="addCar()">حفظ بيانات السيارة</button>
+</div>
+
+<div class="section">
+    <h2>بيانات المستأجر</h2>
+    <label>الاسم</label>
+    <input id="tenantName">
+
+    <label>رقم الهوية</label>
+    <input id="tenantID">
+
+    <label>رقم الجوال</label>
+    <input id="tenantPhone">
+
+    <label>العقد المرتبط</label>
+    <input id="linkedContract">
+
+    <button onclick="addTenant()">حفظ بيانات المستأجر</button>
+</div>
+
+<div class="section">
+    <h2>عقود التأجير</h2>
+    <label>بداية العقد</label>
+    <input type="date" id="contractStart">
+
+    <label>نهاية العقد</label>
+    <input type="date" id="contractEnd">
+
+    <label>قيمة الإيجار</label>
+    <input type="number" id="rentValue">
+
+    <label>المدفوع</label>
+    <input type="number" id="paidAmount">
+
+    <label>المتبقي</label>
+    <input type="number" id="remainingAmount">
+
+    <button onclick="addContract()">حفظ العقد</button>
+</div>
+
+<div class="section">
+    <h2>رفع المستندات</h2>
+    <label>عقد الإيجار</label><input type="file" id="fileContract">
+    <label>صورة الهوية</label><input type="file" id="fileID">
+    <label>استمارة السيارة</label><input type="file" id="fileRegistration">
+    <label>التأمين</label><input type="file" id="fileInsurance">
+
+    <button onclick="uploadFiles()">رفع الملفات</button>
+</div>
+
+<div class="section">
+    <h2>تنبيهات</h2>
+    <p>- قرب انتهاء العقد</p>
+    <p>- قرب انتهاء التأمين</p>
+    <p>- الفحص الدوري</p>
+    <p>- صيانة السيارة</p>
+</div>
+
+<script>
+function addCar() { alert("تم حفظ بيانات السيارة"); }
+function addTenant() { alert("تم حفظ بيانات المستأجر"); }
+function addContract() { alert("تم حفظ العقد"); }
+function uploadFiles() { alert("تم رفع الملفات بنجاح"); }
+</script>
+
+</body>
+</html>
